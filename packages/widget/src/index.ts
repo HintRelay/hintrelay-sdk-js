@@ -1,3 +1,4 @@
+export { openFeedback, type FeedbackOptions } from "./dialog.js"
 import { bindFeedback } from "@hintrelay/browser"
 import type { Project } from "@hintrelay/core"
 

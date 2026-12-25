@@ -16,7 +16,8 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@hintrelay/core": "workspace:^"
+    "@hintrelay/core": "workspace:^",
+    "@hintrelay/widget": "workspace:^"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"
