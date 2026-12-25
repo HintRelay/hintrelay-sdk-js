@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant data-horizontal (&:where([data-orientation="horizontal"]));
+@custom-variant data-vertical (&:where([data-orientation="vertical"]));
+
+@theme {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --color-background: #fff;
+  --color-foreground: #101113;
+  --color-card: var(--color-background);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: var(--color-background);
+  --color-popover-foreground: var(--color-foreground);
+  --color-primary: #101113;
+  --color-primary-foreground: #fff;
+  --color-muted: #f3f4f6;
+  --color-muted-foreground: #565a63;
+  --color-secondary: var(--color-muted);
+  --color-secondary-foreground: var(--color-foreground);
+  --color-accent: var(--color-muted);
+  --color-accent-foreground: var(--color-foreground);
+  --color-border: #dce0e6;
+  --color-input: #cdd2db;
+  --color-ring: #235cea;
+  --color-destructive: #b42318;
+  --color-positive: #e8f8ec;
+  --color-positive-foreground: #096828;
+  --color-chart-1: #1457f5;
+  --radius-lg: 0.625rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-size: clamp(100%, min(1.33vw, 2svh), 125%);
+  }
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground antialiased; }
+  button:enabled, [role="menuitemradio"] { cursor: pointer; }
+}
+
+/* The SDK renders a native button. The host app styles only its trigger. */
+.feedback-trigger {
+  @apply relative inline-flex;
+  svg { @apply pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-primary-foreground; }
+  button {
+    @apply h-10 rounded-lg bg-primary pr-3.5 pl-9 text-sm font-medium xl:text-base whitespace-nowrap text-primary-foreground
+      transition-colors hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none;
+  }
+}

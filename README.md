@@ -2,6 +2,14 @@
 
 Capture in-app feedback in a HintRelay project. Get a public project key and the service URL from **Integrate** in the project inbox.
 
+## Try the React demo
+
+[Open the demo](https://hintrelay-react-demo-799195012239.europe-west4.run.app/) and select **Give feedback** to send a real report to a shared sandbox. Use sample data only.
+
+To see reports in your own development inbox, select **Use my project**. Paste your public key or the **Add a feedback button** snippet from **Integrate → React** in [HintRelay](https://hintrelay-799195012239.europe-west4.run.app/). Select **Use project**, submit feedback and refresh the matching project in the dashboard. The demo keeps the key in the current tab. **Change project → Use demo project** restores the sandbox.
+
+The [demo source](apps/demo/src/App.tsx) imports `Feedback` from `@hintrelay/react`. To run it locally, install the workspace dependencies with `pnpm install --frozen-lockfile` and run `pnpm demo`. See the [integration notes](docs/README.md) for configuration.
+
 ## React
 
 Install the preview from your trusted HintRelay service. The archive bundles the widget and uses your existing React installation. Keep the local archive alongside `package.json` for repeat installs.
@@ -29,4 +37,4 @@ Both triggers open the same dialog. The form sends a title, description and opti
 
 ## Development
 
-Use Node.js 24+ and pnpm 10.15.1. Run `pnpm install --frozen-lockfile` and `pnpm check` to build the four packages, browser module and preview tarball, type-check the examples and run the tests. Run `pnpm exec playwright install --only-shell chromium` and `pnpm test:browser` to exercise both built clients in a mobile viewport. See [integration notes](docs/README.md).
+Use Node.js 24+ and pnpm 10.15.1. Run `pnpm install --frozen-lockfile` and `pnpm check` to build the four packages, browser module, preview tarball and demo, type-check the examples and run the unit tests. Run `pnpm exec playwright install --only-shell chromium` and `pnpm test:browser` to exercise both clients, the demo CSV export and project selection. See [integration notes](docs/README.md).

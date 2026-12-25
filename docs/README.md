@@ -6,6 +6,14 @@ The browser element accepts a `label` attribute and emits a `submitted` event wi
 
 Only the public project key belongs in client code. The widget omits credentials and the referrer, and sends only the entered text and a random request ID. Limit third-party scripts and network requests to your trusted HintRelay origin.
 
+## React demo
+
+The [React app](../apps/demo) displays sample daily sales. The selected period drives the chart, totals and CSV export. The SDK opens its own dialog. Only the fields entered in that dialog go to HintRelay. The sample data never leaves the browser.
+
+- Run `pnpm demo` from the repository root. Vite proxies `/config.json` to the hosted demo so local development can use the same test sandbox. Submissions create real issues. The browser tests intercept configuration and submissions.
+- Run `pnpm build:demo` for a production build. The container serves `apps/demo/dist` and exposes the public `HINTRELAY_ENDPOINT` origin and `HINTRELAY_PROJECT_KEY` via `/config.json`. Supply these at runtime. Never pass an access token or user password.
+- A pasted integration snippet provides only the public key. The server configuration fixes the endpoint. The app does not execute pasted code, put the key into the URL or fetch issues.
+
 ## Release preparation
 
 Review changesets weekly. `pnpm build` creates `dist/widget.js` and `dist/hintrelay-react.tgz` for direct distribution by the service. They are previews. No package is published to npm by CI. Verify scope ownership, licensing, provenance and compatibility before publishing.
