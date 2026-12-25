@@ -24,7 +24,7 @@ after(async () => {
   await server?.close()
 })
 
-async function demo(t, width = 1103) {
+async function demo(t, width = 1103, fragment = "") {
   const page = await browser.newPage({ viewport: { width, height: 854 } })
   t.after(() => page.close())
   page.setDefaultTimeout(7500)
@@ -40,9 +40,18 @@ async function demo(t, width = 1103) {
       json: { number: reports.length },
     })
   })
-  await page.goto(server.resolvedUrls.local[0])
+  await page.goto(server.resolvedUrls.local[0] + fragment)
   const button = name => page.getByRole("button", { name, exact: true })
-  return { page, button, reports, errors }
+  async function send(key) {
+    await button("Give feedback").click()
+    await page.getByLabel("Title").fill("Export a week")
+    await page.getByLabel("What happened?").fill("I downloaded the sample report.")
+    await button("Send feedback").click()
+    await button("Done").click()
+    await page.getByText(`Saved as #${reports.length}.`, { exact: false }).waitFor()
+    assert.equal(reports.at(-1).projectKey, key)
+  }
+  return { page, button, reports, errors, send }
 }
 
 test("the selected period drives both the chart and the exported daily revenue", async t => {
@@ -68,18 +77,38 @@ test("the selected period drives both the chart and the exported daily revenue",
   assert.deepEqual(errors, [])
 })
 
-test("the React SDK routes feedback to the selected project and shows its receipt", async t => {
-  const { page, button, reports, errors } = await demo(t, 375)
-  const dialog = page.getByRole("dialog")
-  async function send(key) {
-    await button("Give feedback").click()
-    await page.getByLabel("Title").fill("Export a week")
-    await page.getByLabel("What happened?").fill("I downloaded the sample report.")
-    await button("Send feedback").click()
-    await button("Done").click()
-    await page.getByText(`Saved as #${reports.length}.`, { exact: false }).waitFor()
-    assert.equal(reports.at(-1).projectKey, key)
+test("a dashboard link selects the project before the first submission and clears the fragment", async t => {
+  const { page, button, send, errors } = await demo(t, 375, `#projectKey=${project}`)
+  await button("Change project").waitFor()
+  assert.equal(page.url(), server.resolvedUrls.local[0])
+  await send(project)
+  await page.reload()
+  await send(project)
+
+  const other = "pk_" + "c".repeat(32)
+  await page.goto("about:blank")
+  await page.goto(server.resolvedUrls.local[0] + `#projectKey=${other}`)
+  await send(other)
+  assert.deepEqual(errors, [])
+})
+
+test("a malformed dashboard link cannot send feedback or change the endpoint", async t => {
+  const { page, button, reports, errors } = await demo(t)
+  for (const value of ["hr_read_private", `${project}&endpoint=https://other.example.test`, `${project}&projectKey=${sandbox}`]) {
+    await page.goto("about:blank")
+    await page.goto(server.resolvedUrls.local[0] + "#projectKey=" + value)
+    await page.getByRole("heading", { name: "Invalid project link" }).waitFor()
+    assert.equal(page.url(), server.resolvedUrls.local[0])
+    assert.equal(await button("Give feedback").count(), 0)
+    assert.equal(await page.getByText("Open HintRelay").getAttribute("href"), endpoint)
   }
+  assert.deepEqual(reports, [])
+  assert.deepEqual(errors, [])
+})
+
+test("the React SDK routes feedback to the selected project and shows its receipt", async t => {
+  const { page, button, reports, errors, send } = await demo(t, 375)
+  const dialog = page.getByRole("dialog")
   await send(sandbox)
   await button("Use my project").click()
   const field = page.getByLabel("Public project key or snippet")

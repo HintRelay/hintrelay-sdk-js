@@ -6,7 +6,9 @@ Capture in-app feedback in a HintRelay project. Get a public project key and the
 
 [Open the demo](https://hintrelay-react-demo-799195012239.europe-west4.run.app/) and select **Give feedback** to send a real report to a shared sandbox. Use sample data only.
 
-To see reports in your own development inbox, select **Use my project**. Paste your public key or the **Add a feedback button** snippet from **Integrate → React** in [HintRelay](https://hintrelay-799195012239.europe-west4.run.app/). Select **Use project**, submit feedback and refresh the matching project in the dashboard. The demo keeps the key in the current tab. **Change project → Use demo project** restores the sandbox.
+To send reports to your own inbox, select a project in [HintRelay](https://hintrelay-799195012239.europe-west4.run.app/) and choose **Integrate → Open React demo**. The new tab is ready to use. Submit feedback and refresh that project's inbox to see the issue.
+
+You can also select **Use my project** in the demo and paste a public key or the **Add a feedback button** snippet from **Integrate → React**. The selection applies to the current tab. **Change project → Use demo project** restores the sandbox.
 
 The [demo source](apps/demo/src/App.tsx) imports `Feedback` from `@hintrelay/react`. To run it locally, install the workspace dependencies with `pnpm install --frozen-lockfile` and run `pnpm demo`. See the [integration notes](docs/README.md) for configuration.
 

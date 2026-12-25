@@ -4,29 +4,17 @@ import { MessageCircle, MessageSquarePlus } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 import { ProjectPicker } from "./ProjectPicker"
 import { SalesReport } from "./SalesReport"
-import { readProjectKey, type Config } from "./destination"
+import { saveProject, type Config } from "./destination"
 
-export function App({ config }: { config: Config }) {
-  const storageKey = `hintrelay-demo:${config.endpoint}`
-  const [selected, setSelected] = useState(() => {
-    try {
-      return readProjectKey(sessionStorage.getItem(storageKey) ?? "")
-    } catch {
-      return undefined
-    }
-  })
+export function App({ config, initialKey }: { config: Config, initialKey?: string }) {
+  const [selected, setSelected] = useState(initialKey)
   const [receipt, setReceipt] = useState<number>()
   const projectKey = selected ?? config.projectKey
 
   function select(key?: string) {
     setSelected(key)
     setReceipt(undefined)
-    try {
-      if (key) sessionStorage.setItem(storageKey, key)
-      else sessionStorage.removeItem(storageKey)
-    } catch {
-      // The demo also works when the browser blocks storage.
-    }
+    saveProject(config.endpoint, key)
   }
 
   return (

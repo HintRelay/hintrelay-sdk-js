@@ -12,7 +12,8 @@ The [React app](../apps/demo) displays sample daily sales. The selected period d
 
 - Run `pnpm demo` from the repository root. Vite proxies `/config.json` to the hosted demo so local development can use the same test sandbox. Submissions create real issues. The browser tests intercept configuration and submissions.
 - Run `pnpm build:demo` for a production build. The container serves `apps/demo/dist` and exposes the public `HINTRELAY_ENDPOINT` origin and `HINTRELAY_PROJECT_KEY` via `/config.json`. Supply these at runtime. Never pass an access token or user password.
-- A pasted integration snippet provides only the public key. The server configuration fixes the endpoint. The app does not execute pasted code, put the key into the URL or fetch issues.
+- **Integrate → Open React demo** passes the public key in a [URL fragment](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment) (`#projectKey=pk_…`). The demo removes the fragment from the address bar, validates the key and selects the project for this tab. The key takes precedence over a previous selection. A malformed key blocks submission.
+- The server configuration fixes the endpoint. Pasted snippets provide only a public key. The app never evaluates code or fetches issues.
 
 ## Release preparation
 

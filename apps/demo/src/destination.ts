@@ -4,6 +4,34 @@ export interface Config {
 }
 
 const publicKey = /^pk_[0-9a-f]{32}$/
+const projectFragment = "#projectKey="
+
+export function saveProject(endpoint: string, key?: string) {
+  const storageKey = `hintrelay-demo:${endpoint}`
+  try {
+    if (key) sessionStorage.setItem(storageKey, key)
+    else sessionStorage.removeItem(storageKey)
+  } catch {
+    // The current page still works when the browser blocks storage.
+  }
+}
+
+export function initialProject(endpoint: string) {
+  if (location.hash.startsWith(projectFragment)) {
+    const key = location.hash.slice(projectFragment.length)
+    history.replaceState(history.state, "", location.pathname + location.search)
+    // A broken link must never route feedback to the sandbox or a previous project.
+    if (!publicKey.test(key)) return null
+    saveProject(endpoint, key)
+    return key
+  }
+  try {
+    const key = sessionStorage.getItem(`hintrelay-demo:${endpoint}`)
+    if (key && publicKey.test(key)) return key
+  } catch {
+    // Storage is optional.
+  }
+}
 
 export function readProjectKey(input: string) {
   const value = input.trim()
