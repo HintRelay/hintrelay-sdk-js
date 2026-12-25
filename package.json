@@ -1,0 +1,25 @@
+{
+  "name": "hintrelay-sdk-js",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' build",
+    "test": "node --test tests/*.test.mjs",
+    "check": "pnpm build && tsc -p examples/tsconfig.json && pnpm test",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@hintrelay/react": "workspace:*",
+    "@hintrelay/widget": "workspace:*"
+  }
+}
